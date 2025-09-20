@@ -1,0 +1,104 @@
+/* Map Container Styles */
+.map-wrapper {
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Leaflet popup customization */
+.leaflet-popup-content-wrapper {
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  border: 1px solid rgba(33, 150, 243, 0.2);
+}
+
+.leaflet-popup-content {
+  margin: 16px 20px;
+  line-height: 1.4;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+}
+
+.leaflet-popup-tip {
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(33, 150, 243, 0.2);
+}
+
+/* Custom control buttons */
+.leaflet-bar a {
+  background-color: white;
+  border: none;
+  color: #333;
+  font-size: 16px;
+  line-height: 30px;
+  text-align: center;
+  text-decoration: none;
+  width: 30px;
+  height: 30px;
+  display: block;
+}
+
+.leaflet-bar a:hover {
+  background-color: #f4f4f4;
+  color: #333;
+}
+
+/* Property marker hover effects */
+.leaflet-marker-icon {
+  transition: transform 0.2s ease;
+  filter: drop-shadow(0 2px 4px rgba(33, 150, 243, 0.3));
+}
+
+.leaflet-marker-icon:hover {
+  transform: scale(1.15);
+  z-index: 1000;
+  filter: drop-shadow(0 4px 8px rgba(33, 150, 243, 0.5));
+}
+
+/* Pulse animation for property markers */
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(33, 150, 243, 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(33, 150, 243, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(33, 150, 243, 0);
+  }
+}
+
+.leaflet-marker-icon {
+  animation: pulse 2s infinite;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .map-wrapper {
+    border-radius: 4px;
+  }
+  
+  .leaflet-popup-content {
+    margin: 8px 12px;
+    font-size: 12px;
+  }
+}
+
+/* Loading state */
+.map-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #f8f9fa;
+  color: #666;
+  font-size: 14px;
+}
+
+/* Map container for property search */
+.property-search .map-wrapper {
+  height: 100%;
+}
+
+/* Map container for property details */
+.property-details .map-wrapper {
+  border: 1px solid #e9ecef;
+}
