@@ -4,6 +4,8 @@ import './Footer.css';
 export default function Footer() {
   return (
     <footer className="footer">
+      {/* Hidden sections - commented out for now */}
+      {/* 
       <div className="footer-content">
         <div className="footer-section">
           <h3>About RealEstate</h3>
@@ -70,8 +72,11 @@ export default function Footer() {
           </div>
         </div>
       </div>
+      */}
       
       <div className="footer-bottom">
+        {/* Hidden links section */}
+        {/*
         <div className="footer-bottom-links">
           <a href="#">Sitemap</a>
           <a href="#">Terms & Conditions</a>
@@ -93,7 +98,9 @@ export default function Footer() {
             <a href="#" className="read-more">Read more</a>
           </p>
         </div>
+        */}
         
+        {/* Keep only the copyright section visible */}
         <div className="footer-copyright">
           <p>All trademarks, logos and names are properties of their respective owners. All Rights Reserved. © Copyright 2025 RealEstate Services Limited.</p>
         </div>

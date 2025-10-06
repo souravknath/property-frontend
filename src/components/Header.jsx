@@ -61,6 +61,7 @@ export default function Header() {
       </div>
       <nav className="header-nav">
         <NavLink to="/" className={({ isActive }) => isActive ? 'active' : ''}>Home</NavLink>
+        <NavLink to="/property-search" className={({ isActive }) => isActive ? 'active' : ''}>Properties</NavLink>
         <NavLink to="/trec" className={({ isActive }) => isActive ? 'active' : ''}>TREC</NavLink>
         <NavLink to="/iabs" className={({ isActive }) => isActive ? 'active' : ''}>IABS Disclosure</NavLink>
         {user ? (

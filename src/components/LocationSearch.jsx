@@ -128,15 +128,6 @@ export default function LocationSearch() {
     setShowDropdown(false);
   };
 
-  const handleRemoveLocation = () => {
-    setSearchValue('');
-    setSearchInput('');
-    setShowDropdown(true);
-    if (inputRef.current) {
-      inputRef.current.focus();
-    }
-  };
-
   const filteredLocations = popularLocations.filter(location =>
     location.toLowerCase().includes(searchInput.toLowerCase())
   );
@@ -154,13 +145,6 @@ export default function LocationSearch() {
             <div className="selected-location">
               <span className="location-icon">📍</span>
               <span className="location-text">{searchValue}</span>
-              <button 
-                className="remove-location"
-                onClick={handleRemoveLocation}
-                aria-label="Remove location"
-              >
-                ✕
-              </button>
             </div>
           ) : (
             <div className="input-wrapper">

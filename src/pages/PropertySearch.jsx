@@ -20,6 +20,7 @@ export default function PropertySearch() {
   });
 
   const [priceRange, setPriceRange] = useState([0, 100]);
+  const [searchQuery, setSearchQuery] = useState('');
   const [masterData, setMasterData] = useState({
     types: [],
     categories: []
@@ -45,6 +46,7 @@ export default function PropertySearch() {
   // Debounced filters and price range
   const debouncedFilters = useDebounce(filters, 300);
   const debouncedPriceRange = useDebounce(priceRange, 300);
+  const debouncedSearchQuery = useDebounce(searchQuery, 300);
 
   // Fetch master data (types and categories)
   useEffect(() => {
@@ -69,12 +71,17 @@ export default function PropertySearch() {
   }, []);
 
   // Fetch properties from backend with server-side filtering
-  const fetchPropertiesWithFilters = async (currentFilters = filters, currentPriceRange = priceRange) => {
+  const fetchPropertiesWithFilters = async (currentFilters = filters, currentPriceRange = priceRange, currentSearchQuery = searchQuery) => {
     try {
       setLoading(true);
       
       // Build query parameters
       const params = new URLSearchParams();
+      
+      // Add search query
+      if (currentSearchQuery.trim()) {
+        params.append('search', currentSearchQuery.trim());
+      }
       
       // Add filter parameters
       if (currentFilters.forRent) params.append('forRent', 'true');
@@ -120,14 +127,16 @@ export default function PropertySearch() {
         // Fallback to static data if backend is not available
         console.warn('Backend not available, using static data');
         const staticData = getStaticProperties();
-        setProperties(staticData);
-        setTotalResults(staticData.length);
+        const filteredData = filterStaticData(staticData, currentFilters, currentPriceRange, currentSearchQuery);
+        setProperties(filteredData);
+        setTotalResults(filteredData.length);
       }
     } catch (err) {
       console.warn('Failed to fetch from backend, using static data:', err);
       const staticData = getStaticProperties();
-      setProperties(staticData);
-      setTotalResults(staticData.length);
+      const filteredData = filterStaticData(staticData, currentFilters, currentPriceRange, currentSearchQuery);
+      setProperties(filteredData);
+      setTotalResults(filteredData.length);
     } finally {
       setLoading(false);
     }
@@ -141,9 +150,47 @@ export default function PropertySearch() {
   // Refetch when debounced filters change
   useEffect(() => {
     if (!loading) { // Avoid double fetch on initial load
-      fetchPropertiesWithFilters(debouncedFilters, debouncedPriceRange);
+      fetchPropertiesWithFilters(debouncedFilters, debouncedPriceRange, debouncedSearchQuery);
     }
-  }, [debouncedFilters, debouncedPriceRange]);
+  }, [debouncedFilters, debouncedPriceRange, debouncedSearchQuery]);
+
+  // Filter static data based on current filters and search query
+  const filterStaticData = (data, currentFilters, currentPriceRange, currentSearchQuery) => {
+    return data.filter(property => {
+      // Search query filter
+      if (currentSearchQuery.trim()) {
+        const query = currentSearchQuery.toLowerCase();
+        const searchableText = [
+          property.location,
+          property.title,
+          property.type,
+          property.description,
+          property.category
+        ].join(' ').toLowerCase();
+        
+        if (!searchableText.includes(query)) {
+          return false;
+        }
+      }
+
+      // Price range filter
+      const minPrice = (currentPriceRange[0] / 100) * 10000000;
+      const maxPrice = (currentPriceRange[1] / 100) * 10000000;
+      if (property.price < minPrice || property.price > maxPrice) {
+        return false;
+      }
+
+      // Category filters
+      if (currentFilters.forRent && property.category !== 'Rent') {
+        return false;
+      }
+      if (currentFilters.forSale && property.category !== 'Buy') {
+        return false;
+      }
+
+      return true;
+    });
+  };
 
   // Static fallback data
   const getStaticProperties = () => [
@@ -370,6 +417,29 @@ export default function PropertySearch() {
 
       {/* Main Content */}
       <div className="main-content">
+        {/* Search Bar */}
+        <div className="search-section">
+          <div className="search-bar">
+            <div className="search-input-container">
+              <input
+                type="text"
+                placeholder="Search by location, property type, or description..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="search-input"
+              />
+              <button 
+                className="search-button"
+                onClick={() => setSearchQuery('')}
+                style={{ display: searchQuery ? 'block' : 'none' }}
+              >
+                ✕
+              </button>
+            </div>
+            <div className="search-icon">🔍</div>
+          </div>
+        </div>
+
         {/* Sort Controls */}
         <div className="sort-controls">
           <label>SORT BY:</label>
